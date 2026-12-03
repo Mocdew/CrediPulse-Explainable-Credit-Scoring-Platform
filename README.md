@@ -39,12 +39,12 @@ search used to be.
 
 | File | Role |
 |---|---|
-| `credit score.ipynb` | End-to-end training, validation, policy fitting, model card. Writes the artifact. |
+| `credit_scoring.ipynb` | End-to-end training, validation, policy fitting, model card. Writes the artifact. |
 | `scorecard.py` | Model components shared by training and serving: WOE transformer, sign-constrained logit, `ScorecardModel`, `BandedPolicy`. |
 | `credit_engine.py` | Inference engine: loads the artifact, scores single and batch applicants, produces reason codes. |
 | `app.py` | Flask API and static host. |
 | `credit_model_bundle.joblib` | The deployed artifact (**produced by running the notebook**). |
-| `Model (1).pkl` | Legacy LightGBM pickle, kept only as a fallback. See below. |
+| `legacy_model.pkl` | Legacy LightGBM pickle, kept only as a fallback. See below. |
 | `templates/`, `static/` | Dashboard UI. |
 
 Model classes live in `scorecard.py` rather than in notebook cells for a specific reason: a
@@ -110,7 +110,7 @@ The dashboard slider is a manual override of this policy, not the policy itself.
 pip install -r requirements.txt
 ```
 
-Then run every cell of `credit score.ipynb` to produce `credit_model_bundle.joblib`, and
+Then run every cell of `credit_scoring.ipynb` to produce `credit_model_bundle.joblib`, and
 start the app:
 
 ```bash
@@ -121,7 +121,7 @@ The dashboard is at `http://127.0.0.1:5000`. On Windows, `run_app.bat` does the 
 
 ### Before the first notebook run
 
-`credit_engine.py` falls back to the legacy `Model (1).pkl` if no bundle is present, so the
+`credit_engine.py` falls back to the legacy `legacy_model.pkl` if no bundle is present, so the
 app starts either way — but it runs **degraded**, and says so through `/api/model-info` and in
 every prediction payload. That pickle is a 20-feature LightGBM trained *with* the prohibited
 bases. On the fallback path those attributes are constant-imputed so they cannot discriminate
