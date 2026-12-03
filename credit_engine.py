@@ -27,7 +27,7 @@ from scorecard import ScorecardModel, BandedPolicy  # noqa: F401  (needed for un
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUNDLE_CANDIDATES = ['credit_model_bundle.joblib', 'credit_model_bundle.pkl']
-LEGACY_CANDIDATES = ['Model (1).pkl']
+LEGACY_CANDIDATES = ['legacy_model.pkl']
 
 # Prohibited bases under ECOA / Reg B — never collected, never scored, never explained.
 PROTECTED_FEATURES = ['personal_status_sex', 'foreign_worker']
